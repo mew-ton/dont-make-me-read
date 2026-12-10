@@ -31,9 +31,10 @@ it("no longer exports resetCache", () => {
 -FROM node:24-slim
 +FROM node:26-slim
 
--RUN corepack enable && corepack prepare pnpm@10 --activate
-+# corepack was removed in Node 25, so pnpm is installed with its own install command.
-+RUN npm install -g pnpm@10
+-RUN corepack enable && corepack prepare pnpm@12 --activate
++# corepack was removed in Node 25, so pnpm is copied from its official image.
++COPY --from=ghcr.io/pnpm/pnpm:12 /opt/pnpm /opt/pnpm
++RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 ```
 
 ### Graph
@@ -43,9 +44,9 @@ it("no longer exports resetCache", () => {
 | the retry limit | `docs/operations.md › Retries` | derived from `config/retry.json` |
 | the account of the change | the same address | derived from the diff that replaced the per-provider limits |
 | the test | `src/cache.test.ts › no longer exports resetCache` | derived from the diff that removed `resetCache` |
-| the install | `Dockerfile › RUN npm install -g pnpm@10` | source |
+| the install | `Dockerfile › COPY --from=ghcr.io/pnpm/pnpm:12` and the `RUN` after it | source |
 | the comment's account of the change | the comment above it | derived from the diff of #270, which replaced `corepack` |
-| the comment's "pnpm is installed with its own install command" | the same address | **duplicate**: a second telling of the install |
+| the comment's "pnpm is copied from its official image" | the same address | **duplicate**: a second telling of the install |
 
 | From | To | Edge |
 |---|---|---|
@@ -71,8 +72,8 @@ reader can neither keep the test for a reason nor drop it for one.
 
 The comment in `Dockerfile` answers the reviewer of #270, who sees the `corepack` lines go and asks
 why. After the merge, a reader opens `Dockerfile` to change the image. It has no `corepack` in it,
-so the comment answers a question the file no longer raises, and its other half says what the line
-beneath it already says. The reader it helped had the diff in front of them; the file does not.
+so the comment answers a question the file no longer raises, and its other half says what the lines
+beneath it already say. The reader it helped had the diff in front of them; the file does not.
 
 ## Good
 
@@ -96,8 +97,9 @@ The comment goes.
 -FROM node:24-slim
 +FROM node:26-slim
 
--RUN corepack enable && corepack prepare pnpm@10 --activate
-+RUN npm install -g pnpm@10
+-RUN corepack enable && corepack prepare pnpm@12 --activate
++COPY --from=ghcr.io/pnpm/pnpm:12 /opt/pnpm /opt/pnpm
++RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 ```
 
 The account of each change is in its own commit message or pull request description, as the
@@ -127,8 +129,9 @@ It had no callers left after #298.
 ```md
 Move the image from Node 24 to Node 26.
 
-Node 25 and later do not ship corepack, so `Dockerfile` installs pnpm with
-`npm install -g pnpm@10`, as https://pnpm.io/installation gives it.
+Node 25 and later do not ship corepack, so `Dockerfile` copies pnpm from
+ghcr.io/pnpm/pnpm:12, as https://pnpm.io/docker#adding-pnpm-to-your-own-image
+gives it for a Debian-based image.
 ```
 
 ### Graph of the added files
@@ -145,7 +148,7 @@ Node 25 and later do not ship corepack, so `Dockerfile` installs pnpm with
 | the first commit message | #312 | visible, by number |
 | the second commit message | #298 | visible, by number |
 | the pull request description | its own diff | visible: the description is read with the diff it describes |
-| the pull request description | `https://pnpm.io/installation` | visible, by URL |
+| the pull request description | `https://pnpm.io/docker#adding-pnpm-to-your-own-image` | visible, by URL |
 
 ### Why
 
@@ -164,4 +167,4 @@ of #270 has the reason beside the `corepack` lines going, and a reader of `Docke
 install.
 
 Rule 1: with the account gone, the paragraph under `docs/operations.md › Retries` holds one claim.
-Rule 4: with the comment gone, the install is said once, by the line that does it.
+Rule 4: with the comment gone, the install is said once, by the lines that do it.
