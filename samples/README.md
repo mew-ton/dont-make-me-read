@@ -4,12 +4,13 @@ One file per case, in two halves. **Bad** shows the files as code blocks, each l
 with its path or URL, then the graph of claims they form and what is wrong with it. **Good** shows
 the files that have a correction, each labelled `**Good**`, then why, naming the rule in
 [`skills/dont-make-me-read/SKILL.md`](../skills/dont-make-me-read/SKILL.md). A case whose pathology
-is which lines a change touches and which it leaves shows that change as a diff, in Bad and in Good
-alike. A Good that adds a file the Bad did not have carries that file's graph too. A file that did
-not change is not shown again, and a case whose correction depends on a decision it does not make
-says so instead of showing one. A file the Bad leans on and the case does not judge, such as the
-conversation a comment came from, is labelled `**Context**`; it has no Good. The files are not on
-disk, so nothing here runs; the case is the graph.
+is which lines a change touches and which it leaves, or what a reader of the change sees that a
+reader of the file does not, shows that change as a diff, in Bad and in Good alike. A Good that
+adds a file the Bad did not have carries that file's graph too. A file that did not change is not
+shown again, and a case whose correction depends on a decision it does not make says so instead of
+showing one. A file the Bad leans on and the case does not judge, such as the conversation a
+comment came from, is labelled `**Context**`; it has no Good. The files are not on disk, so nothing
+here runs; the case is the graph.
 
 ## How to use a case
 
@@ -66,3 +67,4 @@ and no others, and so does step 1 of [How to use a case](#how-to-use-a-case).
 | [19 The last line of a conversation](19-last-line-of-a-conversation.md) | missing edge: an address the reader cannot open, a name coined in the chat, the observation the ask is derived from |
 | [20 An account of the change, left in the file](20-account-of-the-change.md) | missing edge: a diff its reader does not have, two claims |
 | [21 "Each one" in the next step](21-each-one-in-the-next-step.md) | missing edge: a position that an inserted item points at something else |
+| [22 A comment written for the reviewer](22-comment-for-the-reviewer.md) | missing edge: a diff the file's reader does not have, two claims, duplicate node |
