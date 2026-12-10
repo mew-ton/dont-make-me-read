@@ -25,22 +25,15 @@ it("no longer exports resetCache", () => {
 });
 ```
 
-**Context** `Dockerfile` before `https://github.com/example/orderly/pull/270` (the pull request
-that moves the image from Node 24 to Node 26)
+**Bad** the change to `Dockerfile` in `https://github.com/example/orderly/pull/270`
 
-```dockerfile
-FROM node:24-slim
+```diff
+-FROM node:24-slim
++FROM node:26-slim
 
-RUN corepack enable && corepack prepare pnpm@10 --activate
-```
-
-**Bad** `Dockerfile`, as `https://github.com/example/orderly/pull/270` leaves it
-
-```dockerfile
-FROM node:26-slim
-
-# corepack was removed in Node 25, so pnpm is installed with its own install command.
-RUN npm install -g pnpm@10
+-RUN corepack enable && corepack prepare pnpm@10 --activate
++# corepack was removed in Node 25, so pnpm is installed with its own install command.
++RUN npm install -g pnpm@10
 ```
 
 ### Graph
@@ -97,12 +90,14 @@ The test goes: a call to an export that does not exist already fails the type ch
 
 The comment goes.
 
-**Good** `Dockerfile`
+**Good** the change to `Dockerfile` in `https://github.com/example/orderly/pull/270`
 
-```dockerfile
-FROM node:26-slim
+```diff
+-FROM node:24-slim
++FROM node:26-slim
 
-RUN npm install -g pnpm@10
+-RUN corepack enable && corepack prepare pnpm@10 --activate
++RUN npm install -g pnpm@10
 ```
 
 The account of each change is in its own commit message or pull request description, as the
