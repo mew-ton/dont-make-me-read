@@ -46,6 +46,8 @@ skill `dont-make-me-read--glossary`, and what the judgments mean is the skill
 7. **A claim has one place.** The narrowest scope that holds every reproduction and every reader,
    set by the structure of the code or by the project's own instructions. If no place is set for
    this kind of claim, say so and stop rather than make a second one.
+8. **A reader's task has a start, and a route that holds only what it needs.** A reader who
+   cannot tell which parts are theirs reads all of them, or acts without the one they missed.
 
 ## Which file to read
 
@@ -62,11 +64,14 @@ as *Delegating* says on what the steps before it produced.
 
 ### Steps
 
-0. **Set the scope and the readers.** The scope is the paragraph or declaration being written or
+0. **Set the scope, the readers and their tasks.** The scope is the paragraph or declaration being written or
    changed, and steps 1 to 4 run on it before the next one is written. A review sets its scope as
    the skill `dont-make-me-read--review` says. The readers are as *Reader* in
-   `dont-make-me-read--glossary` defines them. A claim nothing depends on and nobody reads is not a
-   starting point.
+   `dont-make-me-read--glossary` defines them. Where the scope is, or is part of, a document its
+   readers use to do something, a README, a manual, a guide, list each reader's task, as *Reader's
+   task* in `dont-make-me-read--glossary` defines one, with where it starts and where it ends,
+   before the first paragraph is written or reviewed. A claim nothing depends on and nobody reads
+   is not a starting point.
 1. **Cut into claims.** Run `dont-make-me-read--extract-claims` over the scope.
 2. **List what each claim depends on.** Run `dont-make-me-read--extract-dependencies` on each claim
    of the records, an address included. Follow a dependency further only while a change to it would
@@ -77,7 +82,7 @@ as *Delegating* says on what the steps before it produced.
    dependent found is an edge into that claim, wherever the dependent is: these are the edges rule
    6 leaves to search.
 4. **Judge the graph.** Run `dont-make-me-read--judge` on the records of steps 1 to 3, for the
-   readers set in step 0.
+   readers set in step 0 and the reader's tasks listed there.
 
 ### Delegating
 
@@ -113,6 +118,8 @@ files *Which file to read* names:
 | contradiction | 4 | *Citing* in `references/prose.md`; which side is right is the owner's to say |
 | diverging | 5 and 6 | *Saying which you are* in each file; *Placement* and *Direction* in `references/program.md` |
 | duplicate | 4 | *Citing* in `references/prose.md`: the owner's copy stays, the other cites it or goes |
+| no start | 8 | *Dividing by task* in `references/prose.md` |
+| detour | 8 | *Dividing by task* in `references/prose.md` |
 | two claims | 1 | one paragraph for each, under its own address |
 | noise | 2 | it goes; a negative gives way to what the reader does: *Saying what to do* in `references/prose.md` |
 

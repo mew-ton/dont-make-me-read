@@ -52,6 +52,15 @@ always two kinds: one who reads in order, and an agent that lands on the claim b
 - In prose: a person reading from the top, and an agent landing on the paragraph by search.
 - In a program: the person reading the file, and an agent landing on the declaration by search.
 
+## Reader's task
+
+What a reader came to a document, or to a set of them, to do: set a module up, add an item to it,
+debug a failure.
+
+A reader's task has a route: what a reader with that task reads, in order. It starts at the place
+that names the task, which that reader reaches from where they open the document, and it ends at
+the place after which they can do it.
+
 ## Address
 
 A name that leads, from where it is written, to exactly one claim. It holds only within a scope,

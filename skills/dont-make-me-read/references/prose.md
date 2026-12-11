@@ -34,6 +34,14 @@ send it to the real service" leaves every other destination open.
 Add a negative only for a wall the reader would otherwise walk into, as *Noise* in
 `dont-make-me-read--judge` says which that is, and put it next to the positive statement it guards.
 
+## Dividing by task
+
+The document its readers open first says what the thing is, holds what every reader's task needs,
+such as the first set-up, and names each reader's task by the address where it starts.
+
+What one reader's task needs and the others do not is under that address, in a section or a file
+of its own, so that its route runs from the line that names it to the end of that place.
+
 ## Placement
 
 - A decision reproduced by one declaration, and read only by readers of that declaration, is that
