@@ -52,6 +52,14 @@ always two kinds: one who reads in order, and an agent that lands on the claim b
 - In prose: a person reading from the top, and an agent landing on the paragraph by search.
 - In a program: the person reading the file, and an agent landing on the declaration by search.
 
+## Use case
+
+What a reader comes to a document, or to a set of them, to do, with the actor who does it: a new
+user setting a module up, a contributor adding an item to it, a maintainer debugging a failure.
+
+A use case starts at the place that names it, which its actor reaches from where they open the
+document, and ends at the place after which they can do it.
+
 ## Address
 
 A name that leads, from where it is written, to exactly one claim. It holds only within a scope,

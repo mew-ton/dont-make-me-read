@@ -3,7 +3,8 @@ name: dont-make-me-read--judge
 description: >
   Judges each edge and each claim of the graph that the records of
   dont-make-me-read--extract-claims, dont-make-me-read--extract-dependencies and
-  dont-make-me-read--extract-dependents form, and defines each judgment it makes.
+  dont-make-me-read--extract-dependents form, and each use case of its readers, and defines each
+  judgment it makes.
 user-invocable: false
 disable-model-invocation: false
 ---
@@ -12,17 +13,20 @@ disable-model-invocation: false
 
 Judges each edge and each claim of the graph that the records of
 `dont-make-me-read--extract-claims`, `dont-make-me-read--extract-dependencies` and
-`dont-make-me-read--extract-dependents` form, for the readers the task gives. The fields are as
-each skill's *Record* lists them, and the words as `dont-make-me-read--glossary` defines them. The
-judgments are defined here, each with instances under its heading or named there: read them before
-judging, and judge a new case by the instance nearest it. What to do instead of each finding is
-*What to do instead* in the skill `dont-make-me-read`.
+`dont-make-me-read--extract-dependents` form, for the readers the task gives, and each use case
+the task lists for those readers. The fields are as each skill's *Record* lists them, and the
+words as `dont-make-me-read--glossary` defines them. The judgments are defined here, each with
+instances under its heading or named there: read them before judging, and judge a new case by
+the instance nearest it. What to do instead of each finding is *What to do instead* in the skill
+`dont-make-me-read`.
 
 ## Steps
 
 1. **Judge each edge** as visible or missing, and whether it is a contradiction.
 2. **Judge each edge again** as converging or diverging, and say whether it is reversed.
 3. **Judge each claim** as a duplicate or noise, and each paragraph as two claims, where it is
+   one.
+4. **Judge each use case** listed with the readers as having no start, or a detour, where it has
    one.
 
 ## Edge judgments
@@ -112,6 +116,30 @@ The edge runs from a source to a claim derived from it, as *Source and derived* 
   test in its scope depends on it; the edge from a callee to the caller its parameter is named
   after, which is diverging.
 
+## Use-case judgments
+
+Each judges one use case, as *Use case* in `dont-make-me-read--glossary` defines one, over the
+documents its actor opens.
+
+### No start
+
+No place that the actor reaches from where they open the document names the use case.
+
+- A README of twelve sections side by side, the commands, the local checks, debugging, the
+  directory layout, how to add an item, whose opening says neither what the module is nor which
+  section a contributor who came to add an item reads.
+
+### Detour
+
+Between its start and its end, the actor passes a paragraph the use case does not need. They pay
+to read it, and learn that it was not theirs only once they have.
+
+- A maintainer who came to debug a failure, sent by the README's opening to *Running locally*,
+  where how to debug comes after the commands and the local checks that only a contributor adding
+  an item runs.
+- Not a detour: what the module is, in the document every use case starts from. Every use case
+  needs it.
+
 ## Node judgments
 
 ### Duplicate
@@ -146,7 +174,13 @@ Each such line is one more thing the reader pays to read and may act on wrongly.
 
 Not noise: the reason for a decision, the constraint stated as the wall the reader would walk into,
 the fact that makes an ask defensible. Without them the reader decides with less than the writer
-had. Noise is what makes a reader confident about the wrong thing:
+had.
+
+A negative, a statement of what something does not do or of what not to do, is noise unless its
+reader would otherwise walk into what it rules out, such as a control in the tool that does the
+forbidden thing.
+
+Noise is what makes a reader confident about the wrong thing:
 
 | Noise | What the reader concludes |
 |---|---|
@@ -156,3 +190,4 @@ had. Noise is what makes a reader confident about the wrong thing:
 | the implementation method, in an issue | that the shape seen while writing is still the shape today |
 | an export production code holds only for a test to reset it | a production reader: that it is part of the module's use |
 | a block of code left in as a comment | that it may still matter |
+| a negative with no wall its reader would walk into | that whatever it does not forbid is allowed |

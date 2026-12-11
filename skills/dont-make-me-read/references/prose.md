@@ -26,6 +26,23 @@ One instance. A task tracked in another tool, written up as an issue for an agen
 > `<report link>`). Reproduce by … Done when …". The parts the agent needs, in the reporters'
 > words, each with its owner, so an edit to the substance goes to the owner.
 
+## Saying what to do
+
+State what the reader does. "Send it to the local server" leaves nothing else to do, where "do not
+send it to the real service" leaves every other destination open.
+
+Add a negative only for a wall the reader would otherwise walk into, as *Noise* in
+`dont-make-me-read--judge` says which that is, and put it next to the statement of what the
+reader does.
+
+## Dividing by use case
+
+The document its readers open first says what the thing is, holds what every use case needs, such
+as the first set-up, and names each use case by the address where it starts.
+
+What one use case needs and the others do not is in a section or a file of its own, at the
+address where that use case starts, so that its actor reads from there to the end of that place.
+
 ## Placement
 
 - A decision reproduced by one declaration, and read only by readers of that declaration, is that

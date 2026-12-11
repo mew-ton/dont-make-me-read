@@ -2,14 +2,28 @@
 name: dont-make-me-read
 description: >
   Keeps what a reader has to gather before they can act as small as it can be, and in one place.
-  Applies while writing or changing anything someone else, a person or an agent, reads in order to
-  act: code with its comments and tests, a doc, a commit message, an issue, a pull request
-  description, a review comment. Runs a paragraph or a declaration at a time, as each is written,
-  not once the whole is done. Does not apply to text nobody acts on later: a chat reply, a scratch
-  note.
+  Load it before writing or changing any text that someone else, a person or an agent, reads in
+  order to act, also when nobody names it and the text is one step of a larger task, such as
+  fixing a bug or implementing an issue: a commit message, a code comment, code and its tests, an
+  issue body or comment, a pull request description, a review comment, a Markdown document, a
+  skill, a rules file. Runs a paragraph or a declaration at a time, as each is written and before
+  it is saved or sent, not once the whole is done. Does not apply to text nobody acts on later: a
+  chat reply, a scratch note.
 user-invocable: false
 disable-model-invocation: false
 ---
+
+## On loading
+
+To write or change anything these rules apply to, prose or a program, before its first paragraph
+or declaration:
+
+1. Load `dont-make-me-read--glossary` and `dont-make-me-read--judge` with the Skill tool.
+2. Read the file that *Which file to read* names for what is being written.
+3. Run *Steps* on each paragraph or declaration as it is written, and fix what they find as
+   *Reporting* says, before the text is saved or sent.
+
+To review text, load the skill `dont-make-me-read--review`, which says what to run.
 
 ## What the reader pays
 
@@ -25,7 +39,7 @@ A paragraph makes one claim, under an address other paragraphs can name it by.
 
 What *paragraph*, *claim* and *address* mean, with the rest of the words these rules use, is the
 skill `dont-make-me-read--glossary`, and what the judgments mean is the skill
-`dont-make-me-read--judge`: load both before writing or reviewing under these rules.
+`dont-make-me-read--judge`.
 
 ## Rules
 
@@ -46,6 +60,8 @@ skill `dont-make-me-read--glossary`, and what the judgments mean is the skill
 7. **A claim has one place.** The narrowest scope that holds every reproduction and every reader,
    set by the structure of the code or by the project's own instructions. If no place is set for
    this kind of claim, say so and stop rather than make a second one.
+8. **A use case has a start, and from there to its end only what it needs.** A reader who cannot
+   tell which parts are theirs reads all of them, or acts without the one they missed.
 
 ## Which file to read
 
@@ -62,11 +78,14 @@ as *Delegating* says on what the steps before it produced.
 
 ### Steps
 
-0. **Set the scope and the readers.** The scope is the paragraph or declaration being written or
-   changed, and steps 1 to 4 run on it before the next one is written. A review sets its scope as
-   the skill `dont-make-me-read--review` says. The readers are as *Reader* in
-   `dont-make-me-read--glossary` defines them. A claim nothing depends on and nobody reads is not a
-   starting point.
+0. **Set the scope, the readers and their use cases.** The scope is the paragraph or declaration
+   being written or changed, and steps 1 to 4 run on it before the next one is written. A review
+   sets its scope as the skill `dont-make-me-read--review` says. The readers are as *Reader* in
+   `dont-make-me-read--glossary` defines them. Where the scope is, or is part of, a document its
+   readers use to do something, a README, a manual, a guide, an issue, list each use case, as
+   *Use case* in `dont-make-me-read--glossary` defines one, with its actor, where it starts and
+   where it ends, before the first paragraph is written or reviewed. A claim nothing depends on
+   and nobody reads is not a starting point.
 1. **Cut into claims.** Run `dont-make-me-read--extract-claims` over the scope.
 2. **List what each claim depends on.** Run `dont-make-me-read--extract-dependencies` on each claim
    of the records, an address included. Follow a dependency further only while a change to it would
@@ -77,7 +96,7 @@ as *Delegating* says on what the steps before it produced.
    dependent found is an edge into that claim, wherever the dependent is: these are the edges rule
    6 leaves to search.
 4. **Judge the graph.** Run `dont-make-me-read--judge` on the records of steps 1 to 3, for the
-   readers set in step 0.
+   readers set in step 0 and the use cases listed there.
 
 ### Delegating
 
@@ -113,8 +132,10 @@ files *Which file to read* names:
 | contradiction | 4 | *Citing* in `references/prose.md`; which side is right is the owner's to say |
 | diverging | 5 and 6 | *Saying which you are* in each file; *Placement* and *Direction* in `references/program.md` |
 | duplicate | 4 | *Citing* in `references/prose.md`: the owner's copy stays, the other cites it or goes |
+| no start | 8 | *Dividing by use case* in `references/prose.md` |
+| detour | 8 | *Dividing by use case* in `references/prose.md` |
 | two claims | 1 | one paragraph for each, under its own address |
-| noise | 2 | it goes |
+| noise | 2 | it goes; a negative gives way to what the reader does: *Saying what to do* in `references/prose.md` |
 
 ## Persistence
 

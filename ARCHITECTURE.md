@@ -30,8 +30,8 @@ publishes it, as its steps say.
 
 ## Reviewing
 
-A review finds in the graph of claims the findings
-[`SKILL.md › Reporting`](skills/dont-make-me-read/SKILL.md#reporting) names.
+A review finds the findings [`SKILL.md › Reporting`](skills/dont-make-me-read/SKILL.md#reporting)
+names.
 
 ### Scope
 
