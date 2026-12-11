@@ -146,7 +146,13 @@ Each such line is one more thing the reader pays to read and may act on wrongly.
 
 Not noise: the reason for a decision, the constraint stated as the wall the reader would walk into,
 the fact that makes an ask defensible. Without them the reader decides with less than the writer
-had. Noise is what makes a reader confident about the wrong thing:
+had.
+
+A negative, a statement of what something does not do or of what not to do, is noise unless its
+reader would otherwise walk into what it rules out, such as a control in the tool that does the
+forbidden thing.
+
+Noise is what makes a reader confident about the wrong thing:
 
 | Noise | What the reader concludes |
 |---|---|
@@ -156,3 +162,4 @@ had. Noise is what makes a reader confident about the wrong thing:
 | the implementation method, in an issue | that the shape seen while writing is still the shape today |
 | an export production code holds only for a test to reset it | a production reader: that it is part of the module's use |
 | a block of code left in as a comment | that it may still matter |
+| a negative with no wall its reader would walk into | that whatever it does not forbid is allowed |
