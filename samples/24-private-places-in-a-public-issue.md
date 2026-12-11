@@ -92,15 +92,15 @@ Done when: with `maxAttempts` set to n, `withRetry` calls the provider n times b
 Step 0 of *Steps* in `skills/dont-make-me-read/SKILL.md` sets the readers and their use cases
 before a paragraph is written, and the *Reader* section of the skill `dont-make-me-read--glossary`
 says who they are: "the people and agents who can open the place it sits in". For an issue in a
-public repository that is everyone, and the *Use case* section of the skill
-`dont-make-me-read--glossary` has each one listed with its actor.
+public repository that is everyone, and step 0 has each use case listed with its actor, as the
+*Use case* section of the skill `dont-make-me-read--glossary` defines one.
 
 Rule 3: a dependency is named by address, and the *Address* section of the skill
 `dont-make-me-read--glossary` says "A URL holds only for the readers who can open it". So what the
 maintainer needs is said in the issue, in terms of `example/orderly` alone: the settings as a
 value, the observation as a count, the reproduction as code that runs against the library.
 
-Rule 2: what `acme` is reworking, and when, changes nothing either actor does, so it goes. The
+Rule 2: what `acme` is reworking, and when, changes nothing the maintainer or the user does, so it goes. The
 engineer on `acme/storefront` follows the fix from their own side: `acme/storefront#412` waits
 on this issue, so it is the one that names the other, as rule 6 has the derived name its source.
 Case 19 is the neighbour: there

@@ -82,10 +82,10 @@ as *Delegating* says on what the steps before it produced.
    being written or changed, and steps 1 to 4 run on it before the next one is written. A review
    sets its scope as the skill `dont-make-me-read--review` says. The readers are as *Reader* in
    `dont-make-me-read--glossary` defines them. Where the scope is, or is part of, a document its
-   readers use to do something, a README, a manual, a guide, list each use case, as *Use case* in
-   `dont-make-me-read--glossary` defines one, with its actor, where it starts and where it ends,
-   before the first paragraph is written or reviewed. A claim nothing depends on and nobody reads
-   is not a starting point.
+   readers use to do something, a README, a manual, a guide, an issue, list each use case, as
+   *Use case* in `dont-make-me-read--glossary` defines one, with its actor, where it starts and
+   where it ends, before the first paragraph is written or reviewed. A claim nothing depends on
+   and nobody reads is not a starting point.
 1. **Cut into claims.** Run `dont-make-me-read--extract-claims` over the scope.
 2. **List what each claim depends on.** Run `dont-make-me-read--extract-dependencies` on each claim
    of the records, an address included. Follow a dependency further only while a change to it would

@@ -32,15 +32,16 @@ State what the reader does. "Send it to the local server" leaves nothing else to
 send it to the real service" leaves every other destination open.
 
 Add a negative only for a wall the reader would otherwise walk into, as *Noise* in
-`dont-make-me-read--judge` says which that is, and put it next to the positive statement it guards.
+`dont-make-me-read--judge` says which that is, and put it next to the statement of what the
+reader does.
 
 ## Dividing by use case
 
 The document its readers open first says what the thing is, holds what every use case needs, such
 as the first set-up, and names each use case by the address where it starts.
 
-What one use case needs and the others do not is under that address, in a section or a file of
-its own, so that its actor reads from the line that names it to the end of that place.
+What one use case needs and the others do not is in a section or a file of its own, at the
+address where that use case starts, so that its actor reads from there to the end of that place.
 
 ## Placement
 

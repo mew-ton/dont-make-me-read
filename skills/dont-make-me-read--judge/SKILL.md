@@ -13,12 +13,12 @@ disable-model-invocation: false
 
 Judges each edge and each claim of the graph that the records of
 `dont-make-me-read--extract-claims`, `dont-make-me-read--extract-dependencies` and
-`dont-make-me-read--extract-dependents` form, and each use case listed with them, for the
-readers the task gives. The fields are as
-each skill's *Record* lists them, and the words as `dont-make-me-read--glossary` defines them. The
-judgments are defined here, each with instances under its heading or named there: read them before
-judging, and judge a new case by the instance nearest it. What to do instead of each finding is
-*What to do instead* in the skill `dont-make-me-read`.
+`dont-make-me-read--extract-dependents` form, for the readers the task gives, and each use case
+the task lists for those readers. The fields are as each skill's *Record* lists them, and the
+words as `dont-make-me-read--glossary` defines them. The judgments are defined here, each with
+instances under its heading or named there: read them before judging, and judge a new case by
+the instance nearest it. What to do instead of each finding is *What to do instead* in the skill
+`dont-make-me-read`.
 
 ## Steps
 
@@ -123,8 +123,7 @@ documents its actor opens.
 
 ### No start
 
-No place that the actor reaches from where they open the document names the use case. They cannot
-tell which parts are theirs, so they read every part, or act without one they missed.
+No place that the actor reaches from where they open the document names the use case.
 
 - A README of twelve sections side by side, the commands, the local checks, debugging, the
   directory layout, how to add an item, whose opening says neither what the module is nor which
@@ -135,8 +134,9 @@ tell which parts are theirs, so they read every part, or act without one they mi
 Between its start and its end, the actor passes a paragraph the use case does not need. They pay
 to read it, and learn that it was not theirs only once they have.
 
-- A maintainer who came to debug a failure and reaches *Debugging* through the commands, the
-  local checks and what to keep out of a commit, because the README names no start for debugging.
+- A maintainer who came to debug a failure, sent by the README's opening to *Running locally*,
+  where how to debug comes after the commands and the local checks that only a contributor adding
+  an item runs.
 - Not a detour: what the module is, in the document every use case starts from. Every use case
   needs it.
 
