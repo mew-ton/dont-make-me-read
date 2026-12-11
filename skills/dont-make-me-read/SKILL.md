@@ -2,14 +2,28 @@
 name: dont-make-me-read
 description: >
   Keeps what a reader has to gather before they can act as small as it can be, and in one place.
-  Applies while writing or changing anything someone else, a person or an agent, reads in order to
-  act: code with its comments and tests, a doc, a commit message, an issue, a pull request
-  description, a review comment. Runs a paragraph or a declaration at a time, as each is written,
-  not once the whole is done. Does not apply to text nobody acts on later: a chat reply, a scratch
-  note.
+  Load it before writing or changing any text that someone else, a person or an agent, reads in
+  order to act, also when nobody names it and the text is one step of a larger task, such as
+  fixing a bug or implementing an issue: a commit message, a code comment, code and its tests, an
+  issue body or comment, a pull request description, a review comment, a Markdown document, a
+  skill, a rules file. Runs a paragraph or a declaration at a time, as each is written and before
+  it is saved or sent, not once the whole is done. Does not apply to text nobody acts on later: a
+  chat reply, a scratch note.
 user-invocable: false
 disable-model-invocation: false
 ---
+
+## On loading
+
+To write or change anything these rules apply to, prose or a program, before its first paragraph
+or declaration:
+
+1. Load `dont-make-me-read--glossary` and `dont-make-me-read--judge` with the Skill tool.
+2. Read the file that *Which file to read* names for what is being written.
+3. Run *Steps* on each paragraph or declaration as it is written, and fix what they find as
+   *Reporting* says, before the text is saved or sent.
+
+To review text, load the skill `dont-make-me-read--review`, which says what to run.
 
 ## What the reader pays
 
@@ -25,7 +39,7 @@ A paragraph makes one claim, under an address other paragraphs can name it by.
 
 What *paragraph*, *claim* and *address* mean, with the rest of the words these rules use, is the
 skill `dont-make-me-read--glossary`, and what the judgments mean is the skill
-`dont-make-me-read--judge`: load both before writing or reviewing under these rules.
+`dont-make-me-read--judge`.
 
 ## Rules
 
