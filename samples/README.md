@@ -5,13 +5,13 @@ with its path or URL, then the graph of claims they form and what is wrong with 
 the files that have a correction, each labelled `**Good**`, then why, naming the rule in
 [`skills/dont-make-me-read/SKILL.md`](../skills/dont-make-me-read/SKILL.md). A case whose pathology
 is which lines a change touches and which it leaves, or what a reader of the change sees that a
-reader of the file does not, shows that change as a diff, in Bad and in Good alike. A Good that
-adds a file the Bad did not have carries that file's graph too. A case whose pathology is who
-reads the file lists its actors and their use cases before the graph. A file that did not change is not
-shown again, and a case whose correction depends on a decision it does not make says so instead of
-showing one. A file the Bad leans on and the case does not judge, such as the conversation a
-comment came from, is labelled `**Context**`; it has no Good. The files are not on disk, so nothing
-here runs; the case is the graph.
+reader of the file does not, shows that change as a diff, in Bad and in Good alike. A Good that adds
+a file the Bad did not have carries that file's graph too. A case whose pathology is who reads the
+file lists its actors and their use cases before the graph. A file that did not change is not shown
+again, and a case whose correction depends on a decision it does not make says so instead of showing
+one. A file the Bad leans on and the case does not judge, such as the conversation a comment came
+from, is labelled `**Context**`; it has no Good. The files are not on disk, so nothing here runs;
+the case is the graph.
 
 ## How to use a case
 
