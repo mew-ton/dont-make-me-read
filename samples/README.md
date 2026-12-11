@@ -68,3 +68,4 @@ and no others, and so does step 1 of [How to use a case](#how-to-use-a-case).
 | [20 An account of the change, left in the file](20-account-of-the-change.md) | missing edge: a diff its reader does not have, two claims |
 | [21 "Each one" in the next step](21-each-one-in-the-next-step.md) | missing edge: a position that an inserted item points at something else |
 | [22 A comment written for the reviewer](22-comment-for-the-reviewer.md) | missing edge: a diff the file's reader does not have, two claims, duplicate node |
+| [23 "Do not send it to the real service"](23-negative-with-no-wall.md) | noise: negatives with no wall the reader would walk into |

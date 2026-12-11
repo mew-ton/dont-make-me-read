@@ -19,7 +19,7 @@ its *Words* names.
 
 The scope is what the task names: a path, a diff, a pull request, or text given in the
 conversation; with nothing named, the uncommitted change in the working tree. It takes the place of the scope that step 0 of *Steps* in
-`dont-make-me-read` sets, and the readers and their tasks are as that step says.
+`dont-make-me-read` sets, and the readers and their use cases are as that step says.
 
 ### What a diff touches
 

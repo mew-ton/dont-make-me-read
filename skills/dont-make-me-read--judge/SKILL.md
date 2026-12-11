@@ -3,8 +3,8 @@ name: dont-make-me-read--judge
 description: >
   Judges each edge and each claim of the graph that the records of
   dont-make-me-read--extract-claims, dont-make-me-read--extract-dependencies and
-  dont-make-me-read--extract-dependents form, and each reader's task with its route, and defines
-  each judgment it makes.
+  dont-make-me-read--extract-dependents form, and each use case of its readers, and defines each
+  judgment it makes.
 user-invocable: false
 disable-model-invocation: false
 ---
@@ -13,7 +13,7 @@ disable-model-invocation: false
 
 Judges each edge and each claim of the graph that the records of
 `dont-make-me-read--extract-claims`, `dont-make-me-read--extract-dependencies` and
-`dont-make-me-read--extract-dependents` form, and each reader's task with its route, for the
+`dont-make-me-read--extract-dependents` form, and each use case listed with them, for the
 readers the task gives. The fields are as
 each skill's *Record* lists them, and the words as `dont-make-me-read--glossary` defines them. The
 judgments are defined here, each with instances under its heading or named there: read them before
@@ -26,8 +26,8 @@ judging, and judge a new case by the instance nearest it. What to do instead of 
 2. **Judge each edge again** as converging or diverging, and say whether it is reversed.
 3. **Judge each claim** as a duplicate or noise, and each paragraph as two claims, where it is
    one.
-4. **Judge each reader's task** listed with the readers as having no start, and its route as a
-   detour, where it is one.
+4. **Judge each use case** listed with the readers as having no start, or a detour, where it has
+   one.
 
 ## Edge judgments
 
@@ -116,29 +116,28 @@ The edge runs from a source to a claim derived from it, as *Source and derived* 
   test in its scope depends on it; the edge from a callee to the caller its parameter is named
   after, which is diverging.
 
-## Route judgments
+## Use-case judgments
 
-Each judges one reader's task and its route, as *Reader's task* in `dont-make-me-read--glossary`
-defines them, over the documents the readers with that task open.
+Each judges one use case, as *Use case* in `dont-make-me-read--glossary` defines one, over the
+documents its actor opens.
 
 ### No start
 
-No place that a reader with the task reaches from where they open the document names it. That
-reader cannot tell which parts are theirs, so they read every part, or act without one they
-missed.
+No place that the actor reaches from where they open the document names the use case. They cannot
+tell which parts are theirs, so they read every part, or act without one they missed.
 
 - A README of twelve sections side by side, the commands, the local checks, debugging, the
   directory layout, how to add an item, whose opening says neither what the module is nor which
-  section a reader who came to add an item reads.
+  section a contributor who came to add an item reads.
 
 ### Detour
 
-The route runs through a paragraph the reader's task does not need. The reader pays to read it,
-and learns that it was not theirs only once they have.
+Between its start and its end, the actor passes a paragraph the use case does not need. They pay
+to read it, and learn that it was not theirs only once they have.
 
-- A reader who came to debug a failure and reaches *Debugging* through the commands, the local
-  checks and what to keep out of a commit, because the README names no start for debugging.
-- Not a detour: what the module is, in the document every route starts from. Every reader's task
+- A maintainer who came to debug a failure and reaches *Debugging* through the commands, the
+  local checks and what to keep out of a commit, because the README names no start for debugging.
+- Not a detour: what the module is, in the document every use case starts from. Every use case
   needs it.
 
 ## Node judgments
